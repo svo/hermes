@@ -46,8 +46,8 @@ quietly covers.
 
 | What | Where | Currently |
 |---|---|---|
-| OpenClaw (service image) | `roles/openclaw/defaults/main.yml` → `openclaw_version` | `2026.9.37` |
-| OpenClaw CLI (builder image) | `roles/openclaw-cli/defaults/main.yml` → `openclaw_cli_version` | `2026.9.37` |
+| OpenClaw (service image) | `roles/openclaw/defaults/main.yml` → `openclaw_version` | `2026.10.35` |
+| OpenClaw CLI (builder image) | `roles/openclaw-cli/defaults/main.yml` → `openclaw_cli_version` | `2026.10.35` |
 | Node.js major (all three images) | `roles/node/defaults/main.yml` → `node_major` + `node_minimum_version` | `26`, at least `26.12.1` |
 | gog | `roles/openclaw/defaults/main.yml` → `openclaw_gog_version` + `openclaw_gog_checksums` | `0.39.1` |
 | fastText | `roles/fasttext/defaults/main.yml` → `fasttext_version` + `fasttext_checksum` | `0.9.2` |
@@ -91,8 +91,8 @@ bricked every running container shows up as a red gate you are looking at, inste
 assistant on Friday.
 
 Check the Node version the new release wants before any of that: `npm view openclaw@<version>
-engines`. OpenClaw checks it at startup and exits on anything else; 2026.9.37 wants
-`>=24.22.1 <25 || >=26.12.1`. `roles/node` installs one major for the service, builder and
+engines`. OpenClaw checks it at startup and exits on anything else; 2026.10.35 wants
+`>=24.16.0 <25 || >=26.1.0`. `roles/node` installs one major for the service, builder and
 development images alike, from NodeSource's `node_<major>.x` repository, and the build fails
 if the Node it installed is older than `node_minimum_version` or outside that major.
 
