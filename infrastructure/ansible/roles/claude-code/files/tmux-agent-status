@@ -9,6 +9,20 @@ clear) signal=clear ;;
 *) exit 0 ;;
 esac
 
+event=
+session=
+if [ ! -t 0 ]; then
+    {
+        read -r event
+        read -r session
+    } <<EOT
+$(jq -r 'select((.agent_id // "") == "") | .hook_event_name // "", .session_id // ""')
+EOT
+fi
+case $session in
+'' | [!A-Za-z0-9]* | *[!A-Za-z0-9_-]*) event= ;;
+esac
+
 process=$$
 while :; do
     read -r parent terminal <<EOT
@@ -24,6 +38,24 @@ done
 
 [ -w "/dev/$terminal" ] || exit 0
 
-printf '\033[22;2t\033]2;tmux-agent-status %s\033\\\033[23;2t' "$signal" >"/dev/$terminal"
+send_signal() {
+    printf '\033[22;2t\033]2;tmux-agent-status %s\033\\\033[23;2t' "$signal" >"/dev/$terminal"
+}
+
+send_session() {
+    printf '\033[22;2t\033]2;tamed resume claude %s\033\\\033[23;2t' "$session" >"/dev/$terminal"
+}
+
+case $event in
+UserPromptSubmit)
+    send_session
+    send_signal
+    ;;
+SessionStart)
+    send_signal
+    send_session
+    ;;
+*) send_signal ;;
+esac
 
 exit 0
