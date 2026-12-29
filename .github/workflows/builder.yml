@@ -56,6 +56,8 @@ jobs:
 
       - id: docker-build
         name: Docker:Build
+        env:
+          PACKER_GITHUB_API_TOKEN: ${{ github.token }}
         run: |
           ./build.sh builder ${{ matrix.configuration.platform }}
 
