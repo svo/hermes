@@ -34,8 +34,12 @@
   ansible.builtin.command:
     cmd: packer plugins install github.com/hashicorp/ansible
     creates: "{{ ansible_facts['env']['HOME'] }}/.config/packer/plugins/github.com/hashicorp/ansible"
+  environment:
+    PACKER_GITHUB_API_TOKEN: "{{ lookup('ansible.builtin.env', 'PACKER_GITHUB_API_TOKEN') }}"
 
 - name: Install docker plugin
   ansible.builtin.command:
     cmd: packer plugins install github.com/hashicorp/docker
     creates: "{{ ansible_facts['env']['HOME'] }}/.config/packer/plugins/github.com/hashicorp/docker"
+  environment:
+    PACKER_GITHUB_API_TOKEN: "{{ lookup('ansible.builtin.env', 'PACKER_GITHUB_API_TOKEN') }}"
