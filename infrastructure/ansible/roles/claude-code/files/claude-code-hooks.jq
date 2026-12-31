@@ -40,4 +40,5 @@ def without_ours:
       ($existing | map_values(without_ours); .[$entry.key] += $entry.value)
     | with_entries(select((.value | length > 0) or ($existing[.key] | length == 0)))
   )
+| if has("remoteControlAtStartup") then . else .remoteControlAtStartup = true end
 | if . == $settings then empty else . end
